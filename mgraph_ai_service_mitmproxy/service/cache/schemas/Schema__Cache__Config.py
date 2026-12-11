@@ -1,3 +1,5 @@
+import os
+
 from osbot_utils.type_safe.Type_Safe                                                 import Type_Safe
 from osbot_utils.type_safe.primitives.domains.web.safe_str.Safe_Str__Url             import Safe_Str__Url
 from osbot_utils.type_safe.primitives.domains.identifiers.safe_str.Safe_Str__Id      import Safe_Str__Id
@@ -22,3 +24,8 @@ class Schema__Cache__Config(Type_Safe):                                         
     # Feature flags
     cache_metadata   : bool                         = True                                          # Whether to cache WCF metadata
     track_stats      : bool                         = True                                          # Whether to track cache statistics
+
+    def __init__(self, **kwargs):
+        if 'namespace' not in kwargs:
+            kwargs['namespace'] = os.getenv('AKEIA_INJECT_NAMESPACE') or 'wcf-results'
+        super().__init__(**kwargs)
